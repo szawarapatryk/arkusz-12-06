@@ -1,0 +1,8 @@
+* {font-family: serif;text-align: center;}
+#blok1, #blok2, #blok3, #blok4 {width: 50%;height: 470px;}
+img {padding: 3px;margin: 10px;border: dashed 2px slateblue;max-width: 80%;}
+.przycisk-styl {background-color: slateblue;color: white;border: none;padding: 10px 20px;   margin-top: 10px;cursor: pointer;}
+.przycisk-styl:hover {background-color: indigo;}
+#main1, #main2 {display: flex;}
+a { color: white;}
+header, footer {background-color: indigo; color: white; font-style: italic; padding: 2px;}

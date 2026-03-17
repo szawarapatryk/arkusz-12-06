@@ -1,0 +1,78 @@
+<html lang="pl">
+    <head>
+        <meta charset="UTF-8">
+        <title>Efekty na obrazach</title>
+        <link rel="stylesheet" href="styl.css">
+    </head>
+    <body>
+        <header>
+            <h2>Efekty na obrazach</h2>
+        </header>
+        <section id="main1">
+            <section id="blok1">
+                <img src="pszczola.jpg" alt="pszczoła na fioletowym kwiatku" id="img1">
+                <br>
+                <input type="radio" name="filtr" id="blur">Blur
+                <br>
+                <input type="radio" name="filtr" id="sepia">Sepia
+                <br>
+                <input type="radio" name="filtr" id="invert">Negatyw 
+                <br>
+                <input type="button" value="Zastosuj" class="przycisk-styl" onclick="zastosujFiltr1()">
+            </section>
+            <section id="blok2">
+                <img src="pomarancza.jpg" alt="drzewo pomarańczy" id="img2">
+                <br>
+                <input type="button" value="Kolorowy" class="przycisk-styl" onclick="ustawKolor()">
+                <br>
+                <input type="button" value="Czarno-biały" class="przycisk-styl" onclick="ustawCzarnoBialy()">
+            </section>
+        </section>
+        <section id="main2">
+            <section id="blok3">
+                <img src="owoce.jpg" alt="kosz pełen owoców" id="img3">
+                <br>
+                <input type="range" id="suwakPrzezroczystosc" min="0" max="100" value="100">
+                <input type="button" value="Zastosuj" class="przycisk-styl" onclick="zastosujPrzezroczystosc()">
+            </section>
+            <section id="blok4">
+                <img src="zolw.jpg" alt="żółw w wodzie" id="img4">
+                <br>
+                <input type="range" id="suwakJasnosc" min="0" max="250" value="100">
+                <input type="button" value="Zastosuj" class="przycisk-styl" onclick="zastosujJasnosc()">
+            </section>
+        </section>
+        <footer>
+            <a href="http://www.css.com/">Zobacz inne efekty obrazu</a>
+            <p>Stronę wykonał: 0000</p>
+        </footer>
+        <script>
+            function zastosujFiltr1() {
+                let obraz = document.getElementById('img1');
+                if (document.getElementById('blur').checked) {
+                    obraz.style.filter = "blur(6px)";
+                } else if (document.getElementById('sepia').checked) {
+                    obraz.style.filter = "sepia(100%)";
+                } else if (document.getElementById('invert').checked) {
+                    obraz.style.filter = "invert(100%)";
+                }
+            }
+            function ustawKolor() {
+                document.getElementById('img2').style.filter = "grayscale(0%)";
+            }
+            function ustawCzarnoBialy() {
+                document.getElementById('img2').style.filter = "grayscale(100%)";
+            }
+            function zastosujPrzezroczystosc() {
+                let suwak = document.getElementById('suwakPrzezroczystosc');
+                let obraz = document.getElementById('img3');
+                obraz.style.filter = "opacity(" + suwak.value + "%)";
+            }
+            function zastosujJasnosc() {
+                let suwak = document.getElementById('suwakJasnosc');
+                let obraz = document.getElementById('img4');
+                obraz.style.filter = "brightness(" + suwak.value + "%)";
+            }
+        </script>
+    </body>
+</html>
